@@ -13,3 +13,6 @@ target/
 # Archivos con información confidencial
 .env
 *.env
+
+# Excel
+*.xlsx
