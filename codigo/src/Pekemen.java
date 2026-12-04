@@ -1,18 +1,11 @@
 import java.util.Random;
 
 public class Pekemen {
-    private String nombre, tipo;
-    private int numero, nivel, danho, experienciaTiene, experienciaDa;
-    private Double vida;
-
     // constantes
     private static final String RESET = "\u001B[0m";
-    private static final String NEGRITA = "\u001B[1m";
     private static final String ROJO = "\u001B[31m";
     private static final String VERDE = "\u001B[32m";
     private static final String AMARILLO = "\u001B[33m";
-    private static final String AZUL = "\u001B[34m";
-    private static final String MORADO = "\u001B[35m";
     private static final String CIAN = "\u001B[36m";
     private static final String BLANCO = "\u001B[37m";
     private static final String FUEGO = "fuego";
@@ -21,15 +14,21 @@ public class Pekemen {
     private static final String NORMAL = "normal";
     private static final double CRITICO = 1.1;
 
+    // Atributos
+    private String nombre, tipo;
+    private int numero, nivel, danho, experienciaTiene, experienciaDa;
+    private double vida, vidaMaxima;
+
     // Constructor
-    public Pekemen(int numero, String nombre, String tipo, Double vida, int nivel, int daño, int experienciaTiene,
+    public Pekemen(int numero, String nombre, String tipo, double vida, int nivel, int danho, int experienciaTiene,
             int experienciaDa) {
         this.numero = numero;
         this.nombre = nombre;
         this.tipo = tipo;
         this.vida = vida;
+        this.vidaMaxima = vida;
         this.nivel = nivel;
-        this.danho = daño;
+        this.danho = danho;
         this.experienciaTiene = experienciaTiene;
         this.experienciaDa = experienciaDa;
     }
@@ -100,16 +99,39 @@ public class Pekemen {
     }
 
     // Propio
+    public Pekemen clonar() {
+        Pekemen copia = new Pekemen(this.numero, this.nombre, this.tipo, this.vidaMaxima,
+                this.nivel, this.danho, this.experienciaTiene, this.experienciaDa);
+        copia.setVida(this.vida);
+        return copia;
+    }
+
+    public static String colorTipo(String tipo) {
+        if (tipo.equals(FUEGO)) {
+            return ROJO;
+        } else if (tipo.equals(AGUA)) {
+            return CIAN;
+        } else if (tipo.equals(PLANTA)) {
+            return VERDE;
+        } else {
+            return BLANCO;
+        }
+    }
+
     public boolean estaVivo() {
         return this.vida > 0;
     }
 
-    public void recibirDano(int danho) {
-        this.vida -= danho;
+    public void recibirDano(double danho) {
+        this.vida = Math.max(0, this.vida - danho);
     }
 
     public void curar() {
-        this.vida += 10;
+        this.vida += 20;
+    }
+
+    public void restaurarVida() {
+        this.vida = this.vidaMaxima;
     }
 
     public String barraVida() {
@@ -124,9 +146,9 @@ public class Pekemen {
         return "[" + color + "#".repeat(bloques) + RESET + "]";
     }
 
-    public double ventajaTipo(Pekemen pekemen) {
+    public double ventajaTipo(Pekemen rival) {
         String tipo_jugador = this.getTipo();
-        String tipo_rival = pekemen.getTipo();
+        String tipo_rival = rival.getTipo();
         double ventaja;
         if ((tipo_jugador.equals(FUEGO) && tipo_rival.equals(PLANTA))
                 || (tipo_jugador.equals(PLANTA) && tipo_rival.equals(AGUA))
@@ -144,25 +166,32 @@ public class Pekemen {
         return ventaja;
     }
 
-    public void atacar(Pekemen pekemen, double ventaja, Random ram) {
-        int fuerza_maxima = pekemen.getDanho();
+    public double calcularDanho(double ventaja, Random ram) {
         double potencia, danho_echo;
         if (ram.nextInt(100) < 10) {
-            potencia = (ram.nextDouble(fuerza_maxima) + 1) * 10;
+            potencia = (ram.nextDouble(this.danho) + 1) * 10;
             danho_echo = potencia * ventaja * CRITICO;
             System.out.printf("%s¡GOLPE CRÍTICO!%s%n", AMARILLO, RESET);
         } else {
-            potencia = (ram.nextDouble(fuerza_maxima) + 1) * 10;
+            potencia = (ram.nextDouble(this.danho) + 1) * 10;
             danho_echo = potencia * ventaja;
         }
-        this.vida -= danho_echo;
+        return danho_echo;
+    }
+
+    public double atacar(Pekemen objetivo, double ventaja, Random ram) {
+        double danho_echo = calcularDanho(ventaja, ram);
+        objetivo.recibirDano(danho_echo);
+        return danho_echo;
     }
 
     public void ganarExperiencia(int exp) {
         this.experienciaTiene += exp;
-        if (this.experienciaTiene >= 100) {
+        if (this.experienciaTiene >= 100 && this.nivel < 5) {
             this.nivel++;
-            this.experienciaTiene = 0;
+            this.experienciaTiene -= 100;
+            System.out.printf("%s¡%s ha subido al nivel %d!%s%n",
+                    AMARILLO, this.nombre, this.nivel, RESET);
         }
     }
 
