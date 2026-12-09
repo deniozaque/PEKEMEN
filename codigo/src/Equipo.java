@@ -83,24 +83,24 @@ public class Equipo {
     }
 
     public void mostrar() {
-        System.out.printf("%n%s%s--- TU EQUIPO ---%s%n", Colores.NEGRITA, Colores.CIAN, Colores.RESET);
+        System.out.printf("%n%s%s--- TU EQUIPO ---%s%n", Constantes.NEGRITA, Constantes.CIAN, Constantes.RESET);
         for (int i = 0; i < this.pekemens.length; i++) {
             if (this.pekemens[i] != null) {
                 String tipo = this.pekemens[i].getTipo();
                 System.out.printf("  %d. %s%-10s%s | Tipo: %s%-6s%s | Vida: %-5.0f | Nivel: %-2d | Exp: %d/100%n",
                         (i + 1),
-                        Colores.NEGRITA, this.pekemens[i].getNombre(), Colores.RESET,
-                        Pekemen.colorTipo(tipo), tipo, Colores.RESET,
+                        Constantes.NEGRITA, this.pekemens[i].getNombre(), Constantes.RESET,
+                        Pekemen.colorTipo(tipo), tipo, Constantes.RESET,
                         this.pekemens[i].getVida(),
                         this.pekemens[i].getNivel(),
                         this.pekemens[i].getExperienciaTiene());
             }
         }
-        System.out.printf("%s-----------------%s%n", Colores.CIAN, Colores.RESET);
+        System.out.printf("%s-----------------%s%n", Constantes.CIAN, Constantes.RESET);
     }
 
     public void repartirExperiencia(int exp_ganada, Pekemen[] catalogo) {
-        System.out.printf("%s¡Has derrotado al Pekemen salvaje! Tu equipo gana +%d EXP.%s%n", Colores.VERDE, exp_ganada, Colores.RESET);
+        System.out.printf("%s¡Has derrotado al Pekemen salvaje! Tu equipo gana +%d EXP.%s%n", Constantes.VERDE, exp_ganada, Constantes.RESET);
         for (int i = 0; i < this.pekemens.length; i++) {
             if (this.pekemens[i] != null) {
                 int nivelAnterior = this.pekemens[i].getNivel();
@@ -111,7 +111,7 @@ public class Equipo {
                     if (num != 3 && num != 6 && num != 9 && num != 10
                             && num != 13 && num != 15 && num != 17 && num != 19) {
                         System.out.printf("%s¡ENHORABUENA! %s ha evolucionado a %s!%s%n",
-                                Colores.MORADO, this.pekemens[i].getNombre(), catalogo[num].getNombre(), Colores.RESET);
+                                Constantes.MORADO, this.pekemens[i].getNombre(), catalogo[num].getNombre(), Constantes.RESET);
                         this.pekemens[i] = catalogo[num].clonar();
                         this.pekemens[i].setNivel(0);
                     }
