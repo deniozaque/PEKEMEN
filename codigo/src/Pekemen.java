@@ -170,7 +170,27 @@ public class Pekemen {
     public double atacar(Pekemen objetivo, double ventaja, Random ram) {
         double danho_echo = calcularDanho(ventaja, ram);
         objetivo.recibirDano(danho_echo);
+        System.out.printf("%sHas atacado a %s causando %.2f de daño.%s%n",
+                Constantes.CIAN, objetivo.getNombre(), danho_echo, Constantes.RESET);
         return danho_echo;
+    }
+
+    public void atacarFuerte(Pekemen objetivo, double ventaja, Random ram) {
+        if (ram.nextInt(100) < 40) {
+            double danho_echo = calcularDanho(ventaja, ram) * 2;
+            objetivo.recibirDano(danho_echo);
+            System.out.printf("%s¡Ataque fuerte acertado! Causas %.2f de daño a %s.%s%n",
+                    Constantes.AMARILLO, danho_echo, objetivo.getNombre(), Constantes.RESET);
+        } else {
+            System.out.printf("%s¡Ha fallado el ataque fuerte!%s%n", Constantes.ROJO, Constantes.RESET);
+        }
+    }
+
+    public void explotar(Pekemen objetivo) {
+        objetivo.setVida(0);
+        this.vida = this.vida / 2;
+        System.out.printf("%s¡Has explotado! Derribas a %s sacrificando la mitad de tu vida.%s%n",
+                Constantes.ROJO, objetivo.getNombre(), Constantes.RESET);
     }
 
     public void ganarExperiencia(int exp) {

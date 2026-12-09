@@ -10,16 +10,6 @@ import java.util.Random;
 
 public class App {
 
-    // Constantes
-    public static final int NUMERO = 0;
-    public static final int NOMBRE = 1;
-    public static final int TIPO = 2;
-    public static final int VIDA = 3;
-    public static final int NIVEL = 4;
-    public static final int DANHO = 5;
-    public static final int EXPERIENCIA = 6;
-    public static final int EXP_DA = 7;
-
     // funciones
     private static void mostrarInicioCombate(boolean historia, int contadorLider, Pekemen jugador, Pekemen rival,
             double ventajaJugador) {
@@ -40,22 +30,61 @@ public class App {
         System.out.printf("  Efectividad: %s%n", textoVentaja);
     }
 
-    private static int aplicarEstadosRival(Pekemen rival, boolean quemar, boolean envenenar, int contadorAhogar) {
-        if (quemar) {
+    private static boolean usarPocion(Pekemen jugador, boolean pocionJugador) {
+        if (pocionJugador) {
+            System.out.printf("%sHas usado tu poción (+20 de vida).%s%n", Constantes.VERDE, Constantes.RESET);
+            jugador.curar();
+            return false;
+        }
+        System.out.printf("%sNo te has podido curar porque no tienes pociones.%s%n",
+                Constantes.ROJO, Constantes.RESET);
+        return false;
+    }
+
+    private static String aplicarEfectoEspecial(Pekemen jugador, Pekemen rival) {
+        if (jugador.getTipo().equals(Constantes.FUEGO) && !rival.getTipo().equals(Constantes.FUEGO)) {
+            System.out.printf("%s¡Has quemado a %s!%s%n", Constantes.ROJO, rival.getNombre(), Constantes.RESET);
+            return "quemar";
+        } else if (jugador.getTipo().equals(Constantes.PLANTA) && !rival.getTipo().equals(Constantes.PLANTA)) {
+            System.out.printf("%s¡Has envenenado a %s!%s%n", Constantes.VERDE, rival.getNombre(), Constantes.RESET);
+            return "envenenar";
+        } else if (jugador.getTipo().equals(Constantes.AGUA) && !rival.getTipo().equals(Constantes.AGUA)) {
+            System.out.printf("%s¡Has comenzado a ahogar a %s!%s%n",
+                    Constantes.CIAN, rival.getNombre(), Constantes.RESET);
+            return "ahogar";
+        }
+        System.out.printf("%sEl efecto especial no tuvo efecto sobre %s.%s%n",
+                Constantes.AMARILLO, rival.getNombre(), Constantes.RESET);
+        return "";
+    }
+
+    private static int intentarCambiar(Equipo tusPekemens, int posicion, BufferedReader save) throws Exception {
+        if (!tusPekemens.hayDisponibles(posicion)) {
+            System.out.printf("%sNo tienes otros Pekemens disponibles con vida para cambiar.%s%n",
+                    Constantes.ROJO, Constantes.RESET);
+            return posicion;
+        }
+        return cambiarPekemen(tusPekemens, posicion, save);
+    }
+
+    private static int aplicarEstadosRival(Pekemen rival, String estadoRival, int contadorAhogar) {
+        if (estadoRival.equals("quemar")) {
             rival.recibirDano(15);
             System.out.printf("%s%s sufre 15 de daño por quemadura.%s%n",
                     Constantes.ROJO, rival.getNombre(), Constantes.RESET);
-        } else if (envenenar) {
+        } else if (estadoRival.equals("envenenar")) {
             rival.recibirDano(25);
             System.out.printf("%s%s sufre 25 de daño por veneno.%s%n",
                     Constantes.VERDE, rival.getNombre(), Constantes.RESET);
-        } else if (contadorAhogar >= 0 && contadorAhogar <= 2) {
-            contadorAhogar++;
-            System.out.printf("%s%s se está ahogando (turno %d/3).%s%n",
-                    Constantes.CIAN, rival.getNombre(), contadorAhogar, Constantes.RESET);
-        } else if (contadorAhogar == 3) {
-            System.out.printf("%s¡El rival se ha ahogado!%s%n", Constantes.CIAN, Constantes.RESET);
-            rival.setVida(0);
+        } else if (estadoRival.equals("ahogar")) {
+            if (contadorAhogar <= 2) {
+                contadorAhogar++;
+                System.out.printf("%s%s se está ahogando (turno %d/3).%s%n",
+                        Constantes.CIAN, rival.getNombre(), contadorAhogar, Constantes.RESET);
+            } else {
+                System.out.printf("%s¡El rival se ha ahogado!%s%n", Constantes.CIAN, Constantes.RESET);
+                rival.setVida(0);
+            }
         }
         return contadorAhogar;
     }
@@ -86,30 +115,44 @@ public class App {
         return pocionRival;
     }
 
-    private static int siguientePekemenJugador(Equipo tusPekemens, int posicion, BufferedReader save) throws Exception {
-        int posTrasMuerte = posicion;
-        while (posTrasMuerte == posicion) {
-            posTrasMuerte = cambiarPekemen(tusPekemens, posicion, save);
-            if (posTrasMuerte == posicion) {
-                System.out.printf(
-                        "%sDebes elegir un Pekemen con vida para continuar el combate.%s%n",
+    private static int gestionarDerrotaJugador(Equipo tusPekemens, int posicion, BufferedReader save) throws Exception {
+        Pekemen derrotado = tusPekemens.getPekemen(posicion);
+        System.out.printf("%n%s¡Tu %s ha sido derrotado!%s%n",
+                Constantes.ROJO, derrotado.getNombre(), Constantes.RESET);
+        if (!tusPekemens.tenerVivos()) {
+            return -1;
+        }
+        int nuevaPos = posicion;
+        while (nuevaPos == posicion) {
+            nuevaPos = cambiarPekemen(tusPekemens, posicion, save);
+            if (nuevaPos == posicion) {
+                System.out.printf("%sDebes elegir un Pekemen con vida para continuar el combate.%s%n",
                         Constantes.AMARILLO, Constantes.RESET);
             }
         }
-        return posTrasMuerte;
+        return nuevaPos;
+    }
+
+    private static int gestionarDerrotaRival(Equipo pekemensRival, int posicionRival) {
+        Pekemen derrotado = pekemensRival.getPekemen(posicionRival);
+        System.out.printf("%n%s¡El %s del rival ha sido derrotado!%s%n",
+                Constantes.VERDE, derrotado.getNombre(), Constantes.RESET);
+        if (!pekemensRival.tenerVivos()) {
+            return -1;
+        }
+        int nuevaPos = pekemensRival.siguienteRival();
+        Pekemen nuevoRival = pekemensRival.getPekemen(nuevaPos);
+        System.out.printf("%s¡El rival envía a %s [%s%s%s]!%s%n",
+                Constantes.AMARILLO, nuevoRival.getNombre(), Pekemen.colorTipo(nuevoRival.getTipo()),
+                nuevoRival.getTipo(), Constantes.RESET + Constantes.AMARILLO, Constantes.RESET);
+        return nuevaPos;
     }
 
     private static boolean combate(BufferedReader save, Random ram, Equipo tusPekemens, Equipo pekemensRival,
             boolean historia, int contadorLider) throws Exception {
-        int posicion = 0;
-        int posicionRival = 0;
-        boolean pocionJugador = true;
-        boolean pocionRival = true;
-        int contadorAhogar = -1;
-        boolean quemar = false;
-        boolean envenenar = false;
-        boolean perder = false;
-        double danhoEcho;
+        int posicion = 0, posicionRival = 0, contadorAhogar = 0;
+        boolean pocionJugador = true, pocionRival = true, terminar = false;
+        String estadoRival = "";
 
         Pekemen jugador = tusPekemens.getPekemen(posicion);
         Pekemen rival = pekemensRival.getPekemen(posicionRival);
@@ -119,145 +162,77 @@ public class App {
         mostrarInicioCombate(historia, contadorLider, jugador, rival, ventajaJugador);
 
         do {
-            String eleccion = ataqueJugador(jugador, rival, pocionJugador, quemar, envenenar, contadorAhogar, save);
+            String eleccion = ataqueJugador(jugador, rival, pocionJugador, estadoRival, contadorAhogar, save);
             switch (eleccion) {
                 case "1":
-                    danhoEcho = jugador.atacar(rival, ventajaJugador, ram);
-                    System.out.printf("%sHas atacado a %s causando %.2f de daño.%s%n",
-                            Constantes.CIAN, rival.getNombre(), danhoEcho, Constantes.RESET);
+                    jugador.atacar(rival, ventajaJugador, ram);
                     break;
                 case "2":
-                    if (pocionJugador) {
-                        System.out.printf("%sHas usado tu poción (+20 de vida).%s%n", Constantes.VERDE, Constantes.RESET);
-                        jugador.curar();
-                        pocionJugador = false;
-                    } else {
-                        System.out.printf("%sNo te has podido curar porque no tienes pociones.%s%n",
-                                Constantes.ROJO, Constantes.RESET);
-                    }
+                    pocionJugador = usarPocion(jugador, pocionJugador);
                     break;
                 case "3":
-                    rival.setVida(0);
-                    jugador.setVida(jugador.getVida() / 2);
-                    System.out.printf(
-                            "%s¡Has explotado! Derribas a %s sacrificando la mitad de tu vida.%s%n",
-                            Constantes.ROJO, rival.getNombre(), Constantes.RESET);
+                    jugador.explotar(rival);
                     break;
                 case "4":
-                    if (ram.nextInt(100) < 40) {
-                        danhoEcho = jugador.calcularDanho(ventajaJugador, ram) * 2;
-                        rival.recibirDano(danhoEcho);
-                        System.out.printf("%s¡Ataque fuerte acertado! Causas %.2f de daño a %s.%s%n",
-                                Constantes.AMARILLO, danhoEcho, rival.getNombre(), Constantes.RESET);
-                    } else {
-                        System.out.printf("%s¡Ha fallado el ataque fuerte!%s%n", Constantes.ROJO, Constantes.RESET);
-                    }
+                    jugador.atacarFuerte(rival, ventajaJugador, ram);
                     break;
                 case "5":
                     System.out.printf("%sTe has protegido durante este turno.%s%n", Constantes.CIAN, Constantes.RESET);
                     break;
                 case "6":
-                    if (jugador.getTipo().equals(Constantes.FUEGO) && !rival.getTipo().equals(Constantes.FUEGO)) {
-                        System.out.printf("%s¡Has quemado a %s!%s%n", Constantes.ROJO, rival.getNombre(), Constantes.RESET);
-                        quemar = true;
-                    } else if (jugador.getTipo().equals(Constantes.PLANTA) && !rival.getTipo().equals(Constantes.PLANTA)) {
-                        System.out.printf("%s¡Has envenenado a %s!%s%n", Constantes.VERDE, rival.getNombre(), Constantes.RESET);
-                        envenenar = true;
-                    } else if (jugador.getTipo().equals(Constantes.AGUA) && !rival.getTipo().equals(Constantes.AGUA)) {
-                        System.out.printf("%s¡Has comenzado a ahogar a %s!%s%n",
-                                Constantes.CIAN, rival.getNombre(), Constantes.RESET);
+                    String nuevoEstado = aplicarEfectoEspecial(jugador, rival);
+                    if (!nuevoEstado.isEmpty()) {
+                        estadoRival = nuevoEstado;
                         contadorAhogar = 0;
-                    } else {
-                        System.out.printf("%sEl efecto especial no tuvo efecto sobre %s.%s%n",
-                                Constantes.AMARILLO, rival.getNombre(), Constantes.RESET);
                     }
                     break;
                 case "7":
-                    if (!tusPekemens.hayDisponibles(posicion)) {
-                        System.out.printf(
-                                "%sNo tienes otros Pekemens disponibles con vida para cambiar.%s%n",
-                                Constantes.ROJO, Constantes.RESET);
-                    } else {
-                        int nuevaPos = cambiarPekemen(tusPekemens, posicion, save);
-                        if (nuevaPos != posicion) {
-                            posicion = nuevaPos;
-                            jugador = tusPekemens.getPekemen(posicion);
-                            quemar = false;
-                            envenenar = false;
-                            contadorAhogar = -1;
-                            ventajaJugador = jugador.ventajaTipo(rival);
-                            ventajaRival = rival.ventajaTipo(jugador);
-                        }
+                    int nuevaPos = intentarCambiar(tusPekemens, posicion, save);
+                    if (nuevaPos != posicion) {
+                        posicion = nuevaPos;
+                        jugador = tusPekemens.getPekemen(posicion);
+                        estadoRival = "";
+                        ventajaJugador = jugador.ventajaTipo(rival);
+                        ventajaRival = rival.ventajaTipo(jugador);
                     }
                     break;
-
                 default:
-                    System.out.printf("%sPor favor, elige una opción válida del 1 al 7.%s%n", Constantes.ROJO, Constantes.RESET);
+                    System.out.printf("%sPor favor, elige una opción válida del 1 al 7.%s%n",
+                            Constantes.ROJO, Constantes.RESET);
             }
 
-            contadorAhogar = aplicarEstadosRival(rival, quemar, envenenar, contadorAhogar);
+            contadorAhogar = aplicarEstadosRival(rival, estadoRival, contadorAhogar);
 
             if (rival.estaVivo()) {
-                pocionRival = turnoMaquina(rival, jugador, pocionRival, quemar, eleccion, ventajaRival, ram);
+                pocionRival = turnoMaquina(rival, jugador, pocionRival, estadoRival.equals("quemar"), eleccion,
+                        ventajaRival, ram);
             }
 
             if (!jugador.estaVivo()) {
-                System.out.printf("%n%s¡Tu %s ha sido derrotado!%s%n",
-                        Constantes.ROJO, jugador.getNombre(), Constantes.RESET);
-                if (!tusPekemens.tenerVivos()) {
-                    perder = true;
+                posicion = gestionarDerrotaJugador(tusPekemens, posicion, save);
+                if (posicion == -1) {
+                    terminar = true;
                 } else {
-                    posicion = siguientePekemenJugador(tusPekemens, posicion, save);
                     jugador = tusPekemens.getPekemen(posicion);
-                    quemar = false;
-                    envenenar = false;
-                    contadorAhogar = -1;
+                    estadoRival = "";
                     ventajaJugador = jugador.ventajaTipo(rival);
                     ventajaRival = rival.ventajaTipo(jugador);
                 }
             } else if (!rival.estaVivo()) {
-                System.out.printf("%n%s¡El %s del rival ha sido derrotado!%s%n",
-                        Constantes.VERDE, rival.getNombre(), Constantes.RESET);
-                if (!pekemensRival.tenerVivos()) {
-                    perder = true;
+                posicionRival = gestionarDerrotaRival(pekemensRival, posicionRival);
+                if (posicionRival == -1) {
+                    terminar = true;
                 } else {
-                    posicionRival = pekemensRival.siguienteRival();
                     rival = pekemensRival.getPekemen(posicionRival);
                     pocionRival = true;
-                    quemar = false;
-                    envenenar = false;
-                    contadorAhogar = -1;
+                    estadoRival = "";
                     ventajaJugador = jugador.ventajaTipo(rival);
                     ventajaRival = rival.ventajaTipo(jugador);
-
-                    System.out.printf("%s¡El rival envía a %s [%s%s%s]!%s%n",
-                            Constantes.AMARILLO, rival.getNombre(), Pekemen.colorTipo(rival.getTipo()),
-                            rival.getTipo(), Constantes.RESET + Constantes.AMARILLO, Constantes.RESET);
                 }
             }
-        } while (!perder);
+        } while (!terminar);
 
         return tusPekemens.tenerVivos();
-    }
-
-    public static Pekemen selecionerPekemen(String[] datos) {
-        int numero = Integer.parseInt(datos[NUMERO]);
-        String nombre = datos[NOMBRE];
-        String tipo = datos[TIPO];
-        double vida = Double.parseDouble(datos[VIDA]);
-        int nivel = Integer.parseInt(datos[NIVEL]);
-        int danho = Integer.parseInt(datos[DANHO]);
-        int experienciaTiene = Integer.parseInt(datos[EXPERIENCIA]);
-        int experienciaDa = Integer.parseInt(datos[EXP_DA]);
-        return new Pekemen(numero, nombre, tipo, vida, nivel, danho, experienciaTiene, experienciaDa);
-    }
-
-    public static Pekemen[] crearCatalogo(String[][] listaPekemens) {
-        Pekemen[] catalogo = new Pekemen[listaPekemens.length];
-        for (int i = 0; i < listaPekemens.length; i++) {
-            catalogo[i] = selecionerPekemen(listaPekemens[i]);
-        }
-        return catalogo;
     }
 
     public static void mostrarTitulo(String titulo) {
@@ -442,15 +417,15 @@ public class App {
         return resultado;
     }
 
-    public static String ataqueJugador(Pekemen jugador, Pekemen rival, boolean pocionJugador, boolean quemar,
-            boolean envenenar, int contadorAhogar, BufferedReader save) throws Exception {
-        String estadoRival = "";
-        if (quemar) {
-            estadoRival = String.format(" %s[QUEMADO]%s", Constantes.ROJO, Constantes.RESET);
-        } else if (envenenar) {
-            estadoRival = String.format(" %s[ENVENENADO]%s", Constantes.VERDE, Constantes.RESET);
-        } else if (contadorAhogar >= 0 && contadorAhogar <= 3) {
-            estadoRival = String.format(" %s[AHOGÁNDOSE %d/3]%s", Constantes.CIAN, contadorAhogar, Constantes.RESET);
+    public static String ataqueJugador(Pekemen jugador, Pekemen rival, boolean pocionJugador, String estadoRival,
+            int contadorAhogar, BufferedReader save) throws Exception {
+        String etiquetaEstado = "";
+        if (estadoRival.equals("quemar")) {
+            etiquetaEstado = String.format(" %s[QUEMADO]%s", Constantes.ROJO, Constantes.RESET);
+        } else if (estadoRival.equals("envenenar")) {
+            etiquetaEstado = String.format(" %s[ENVENENADO]%s", Constantes.VERDE, Constantes.RESET);
+        } else if (estadoRival.equals("ahogar")) {
+            etiquetaEstado = String.format(" %s[AHOGÁNDOSE %d/3]%s", Constantes.CIAN, contadorAhogar, Constantes.RESET);
         }
 
         String textoPocion = pocionJugador ? Constantes.VERDE + "(1 disp.)" + Constantes.RESET : Constantes.ROJO + "(0 disp.)" + Constantes.RESET;
@@ -461,7 +436,7 @@ public class App {
         System.out.printf("  %sVIDA       :%s %s %.2f%n", Constantes.NEGRITA, Constantes.RESET, jugador.barraVida(),
                 Math.max(0, jugador.getVida()));
         System.out.printf("  %sRIVAL      :%s %-10s [%s%s%s]%s%n", Constantes.NEGRITA, Constantes.RESET, rival.getNombre(),
-                Pekemen.colorTipo(rival.getTipo()), rival.getTipo(), Constantes.RESET, estadoRival);
+                Pekemen.colorTipo(rival.getTipo()), rival.getTipo(), Constantes.RESET, etiquetaEstado);
         System.out.printf("  %sVIDA       :%s %s %.2f%n", Constantes.NEGRITA, Constantes.RESET, rival.barraVida(),
                 Math.max(0, rival.getVida()));
         System.out.printf("%s---------------------------------------------%s%n", Constantes.CIAN, Constantes.RESET);
@@ -660,37 +635,7 @@ public class App {
     }
 
     public static void main(String[] args) throws Exception {
-        // Catálogo de pekemens
-        // numero, nombre, tipo, vida, nivel, daño maximo, experiencia que tiene, experiencia que da
-        String[][] listaPekemens = {
-                { "1", "Peplet", Constantes.AGUA, "40", "0", "2", "0", "40" },
-                { "2", "Prenplet", Constantes.AGUA, "70", "0", "4", "0", "60" },
-                { "3", "Enpeleen", Constantes.AGUA, "100", "0", "6", "0", "75" },
-
-                { "4", "Terteg", Constantes.PLANTA, "40", "0", "2", "0", "40" },
-                { "5", "Tercel", Constantes.PLANTA, "70", "0", "4", "0", "60" },
-                { "6", "Terterra", Constantes.PLANTA, "100", "0", "6", "0", "75" },
-
-                { "7", "Chemchemp", Constantes.FUEGO, "40", "0", "2", "0", "40" },
-                { "8", "Menferme", Constantes.FUEGO, "70", "0", "4", "0", "60" },
-                { "9", "Enfermet", Constantes.FUEGO, "100", "0", "6", "0", "75" },
-
-                { "10", "Bedef", Constantes.NORMAL, "30", "0", "2", "0", "20" },
-
-                { "11", "Shex", Constantes.NORMAL, "30", "0", "2", "0", "30" },
-                { "12", "Lexe", Constantes.NORMAL, "65", "0", "4", "0", "50" },
-                { "13", "Lexrrey", Constantes.NORMAL, "85", "0", "6", "0", "60" },
-
-                { "14", "Tepexes", Constantes.AGUA, "35", "0", "3", "0", "35" },
-                { "15", "Mereene", Constantes.AGUA, "70", "0", "5", "0", "50" },
-
-                { "16", "Slegme", Constantes.FUEGO, "40", "0", "4", "0", "40" },
-                { "17", "Megcerge", Constantes.FUEGO, "75", "0", "5", "0", "65" },
-
-                { "18", "Cecnee", Constantes.PLANTA, "45", "0", "5", "0", "45" },
-                { "19", "Cecterne", Constantes.PLANTA, "100", "0", "6", "0", "55" }
-        };
-        Pekemen[] catalogo = crearCatalogo(listaPekemens);
+        Pekemen[] catalogo = Listado.crearCatalogo();
 
         // variables
         BufferedReader save = new BufferedReader(new InputStreamReader(System.in));
