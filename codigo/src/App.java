@@ -27,16 +27,6 @@ public class App {
     public static final int EXPERIENCIA = 6;
     public static final int EXP_DA = 7;
 
-    // Colores ANSI
-    public static final String RESET = "\u001B[0m";
-    public static final String NEGRITA = "\u001B[1m";
-    public static final String ROJO = "\u001B[31m";
-    public static final String VERDE = "\u001B[32m";
-    public static final String AMARILLO = "\u001B[33m";
-    public static final String MORADO = "\u001B[35m";
-    public static final String CIAN = "\u001B[36m";
-    public static final String BLANCO = "\u001B[37m";
-
     // funciones
     public static Pekemen selecionerPekemen(String[] datos) {
         int numero = Integer.parseInt(datos[NUMERO]);
@@ -59,9 +49,9 @@ public class App {
     }
 
     public static void mostrarTitulo(String titulo) {
-        System.out.printf("%n%s%s=============================================%s%n", NEGRITA, CIAN, RESET);
-        System.out.printf("%s%s  %s%s%n", NEGRITA, AMARILLO, titulo, RESET);
-        System.out.printf("%s%s=============================================%s%n", NEGRITA, CIAN, RESET);
+        System.out.printf("%n%s%s=============================================%s%n", Colores.NEGRITA, Colores.CIAN, Colores.RESET);
+        System.out.printf("%s%s  %s%s%n", Colores.NEGRITA, Colores.AMARILLO, titulo, Colores.RESET);
+        System.out.printf("%s%s=============================================%s%n", Colores.NEGRITA, Colores.CIAN, Colores.RESET);
     }
 
     public static void manual() throws Exception {
@@ -70,76 +60,76 @@ public class App {
         do {
             mostrarTitulo("MANUAL DE PEKEMEN");
             System.out.printf("¿De qué quieres preguntar?%n");
-            System.out.printf("  %s1.%s Modo historia%n", CIAN, RESET);
-            System.out.printf("  %s2.%s Modo un combate%n", CIAN, RESET);
-            System.out.printf("  %s3.%s Salir%n", ROJO, RESET);
-            System.out.printf("%sElección:%s ", NEGRITA, RESET);
+            System.out.printf("  %s1.%s Modo historia%n", Colores.CIAN, Colores.RESET);
+            System.out.printf("  %s2.%s Modo un combate%n", Colores.CIAN, Colores.RESET);
+            System.out.printf("  %s3.%s Salir%n", Colores.ROJO, Colores.RESET);
+            System.out.printf("%sElección:%s ", Colores.NEGRITA, Colores.RESET);
             opcion = save.readLine();
             switch (opcion) {
                 case "1":
                     System.out.printf(
                             "%n%s[Modo historia]%s%nPrimero escoges a tu inicial entre 3. Este modo son 5 combates; entre combate y combate puedes atrapar o derrotar pekemens salvajes.%n",
-                            AMARILLO, RESET);
+                            Colores.AMARILLO, Colores.RESET);
                     break;
                 case "2":
                     System.out.printf(
                             "%n%s[Modo un combate]%s%nPrimero escoges a tu inicial entre 3. Este modo es 1 combate rápido.%n",
-                            AMARILLO, RESET);
+                            Colores.AMARILLO, Colores.RESET);
                     break;
                 case "3":
                     break;
                 default:
-                    System.out.printf("%sOpción no válida. Elige entre 1, 2 o 3.%s%n", ROJO, RESET);
+                    System.out.printf("%sOpción no válida. Elige entre 1, 2 o 3.%s%n", Colores.ROJO, Colores.RESET);
             }
             if (opcion.equals("1") || opcion.equals("2")) {
                 System.out.printf("%n¿Quieres saber más?%n");
-                System.out.printf("  %s1.%s Ataques%n", CIAN, RESET);
-                System.out.printf("  %s2.%s Combates contra salvajes%n", CIAN, RESET);
-                System.out.printf("  %s3.%s Volver%n", ROJO, RESET);
-                System.out.printf("%sElección:%s ", NEGRITA, RESET);
+                System.out.printf("  %s1.%s Ataques%n", Colores.CIAN, Colores.RESET);
+                System.out.printf("  %s2.%s Combates contra salvajes%n", Colores.CIAN, Colores.RESET);
+                System.out.printf("  %s3.%s Volver%n", Colores.ROJO, Colores.RESET);
+                System.out.printf("%sElección:%s ", Colores.NEGRITA, Colores.RESET);
                 opcion_modo = save.readLine();
                 switch (opcion_modo) {
                     case "1":
-                        System.out.printf("%n%s--- ATAQUES DISPONIBLES ---%s%n", NEGRITA, RESET);
+                        System.out.printf("%n%s--- ATAQUES DISPONIBLES ---%s%n", Colores.NEGRITA, Colores.RESET);
                         System.out.printf(
                                 "  %s1. Atacar:%s Ataque estándar basado en la fuerza del Pekemen y ventajas de tipo (10%% de crítico).%n",
-                                AMARILLO, RESET);
+                                Colores.AMARILLO, Colores.RESET);
                         System.out.printf(
                                 "  %s2. Curarte:%s Restaura 20 puntos de vida usando una poción (1 disponible por combate, sin importar tu vida máxima).%n",
-                                VERDE, RESET);
+                                Colores.VERDE, Colores.RESET);
                         System.out.printf(
                                 "  %s3. Explotar:%s Sacrifica la mitad de tu vida actual para debilitar instantáneamente al Pekemen rival.%n",
-                                ROJO, RESET);
+                                Colores.ROJO, Colores.RESET);
                         System.out.printf(
                                 "  %s4. Atacar fuerte:%s Golpe con el doble de potencia, pero con un 60%% de probabilidad de fallar.%n",
-                                AMARILLO, RESET);
+                                Colores.AMARILLO, Colores.RESET);
                         System.out.printf(
                                 "  %s5. Protegerte:%s Te proteges durante el turno, bloqueando el daño del rival.%n",
-                                CIAN, RESET);
+                                Colores.CIAN, Colores.RESET);
                         System.out.printf(
                                 "  %s6. Efecto especial:%s Aplica un estado alterado según el tipo elemental:%n",
-                                MORADO, RESET);
+                                Colores.MORADO, Colores.RESET);
                         System.out.printf(
                                 "     - %sFuego (Quemar):%s El rival pierde 15 de vida cada turno y su ataque baja 10 puntos.%n",
-                                ROJO, RESET);
+                                Colores.ROJO, Colores.RESET);
                         System.out.printf("     - %sPlanta (Envenenar):%s El rival pierde 25 de vida cada turno.%n",
-                                VERDE, RESET);
+                                Colores.VERDE, Colores.RESET);
                         System.out.printf(
                                 "     - %sAgua (Ahogar):%s Contador de 3 turnos tras los cuales el rival cae derrotado.%n",
-                                CIAN, RESET);
+                                Colores.CIAN, Colores.RESET);
                         System.out.printf(
                                 "  %s7. Cambiar pekemen:%s Cambia tu Pekemen activo por otro miembro con vida del equipo.%n",
-                                BLANCO, RESET);
+                               Colores.BLANCO, Colores.RESET);
                         break;
                     case "2":
-                        System.out.printf("%n%s--- PEKEMENS SALVAJES ---%s%n", NEGRITA, RESET);
+                        System.out.printf("%n%s--- PEKEMENS SALVAJES ---%s%n", Colores.NEGRITA, Colores.RESET);
                         System.out.printf(
                                 "Puedes combatirlos para ganar experiencia y subir de nivel, o intentar capturarlos para tu equipo (máximo 6 Pekemens).%n");
                         break;
                     case "3":
                         break;
                     default:
-                        System.out.printf("%sOpción no válida.%s%n", ROJO, RESET);
+                        System.out.printf("%sOpción no válida.%s%n", Colores.ROJO, Colores.RESET);
                 }
             }
         } while (!opcion.equals("3"));
@@ -150,16 +140,16 @@ public class App {
         do {
             mostrarTitulo("PEKEMEN - MENÚ PRINCIPAL");
             System.out.printf("¿Qué quieres hacer?%n");
-            System.out.printf("  %s1.%s Modo historia%n", VERDE, RESET);
-            System.out.printf("  %s2.%s Combate singular%n", CIAN, RESET);
-            System.out.printf("  %s3.%s Salir%n", ROJO, RESET);
-            System.out.printf("  %s4.%s Manual%n", AMARILLO, RESET);
-            System.out.printf("%s---------------------------------------------%s%n", CIAN, RESET);
-            System.out.printf("%sElección:%s ", NEGRITA, RESET);
+            System.out.printf("  %s1.%s Modo historia%n", Colores.VERDE, Colores.RESET);
+            System.out.printf("  %s2.%s Combate singular%n", Colores.CIAN, Colores.RESET);
+            System.out.printf("  %s3.%s Salir%n", Colores.ROJO, Colores.RESET);
+            System.out.printf("  %s4.%s Manual%n", Colores.AMARILLO, Colores.RESET);
+            System.out.printf("%s---------------------------------------------%s%n", Colores.CIAN, Colores.RESET);
+            System.out.printf("%sElección:%s ", Colores.NEGRITA, Colores.RESET);
             eleccion = save.readLine();
 
             if (!eleccion.equals("1") && !eleccion.equals("2") && !eleccion.equals("3") && !eleccion.equals("4")) {
-                System.out.printf("%sPor favor, elige un número del 1 al 4.%s%n", ROJO, RESET);
+                System.out.printf("%sPor favor, elige un número del 1 al 4.%s%n", Colores.ROJO, Colores.RESET);
             }
         } while (!eleccion.equals("1") && !eleccion.equals("2") && !eleccion.equals("3") && !eleccion.equals("4"));
 
@@ -173,16 +163,16 @@ public class App {
         do {
             mostrarTitulo("ELIGE TU PEKEMEN INICIAL");
             System.out.printf("  %s1.%s %-10s | Tipo: %s%-6s%s | Vida: %-4.0f | Daño máx: %d%n",
-                    CIAN, RESET, catalogo[0].getNombre(), Pekemen.colorTipo(catalogo[0].getTipo()),
-                    catalogo[0].getTipo(), RESET, catalogo[0].getVida(), catalogo[0].getDanho());
+                    Colores.CIAN, Colores.RESET, catalogo[0].getNombre(), Pekemen.colorTipo(catalogo[0].getTipo()),
+                    catalogo[0].getTipo(), Colores.RESET, catalogo[0].getVida(), catalogo[0].getDanho());
             System.out.printf("  %s2.%s %-10s | Tipo: %s%-6s%s | Vida: %-4.0f | Daño máx: %d%n",
-                    VERDE, RESET, catalogo[3].getNombre(), Pekemen.colorTipo(catalogo[3].getTipo()),
-                    catalogo[3].getTipo(), RESET, catalogo[3].getVida(), catalogo[3].getDanho());
+                    Colores.VERDE, Colores.RESET, catalogo[3].getNombre(), Pekemen.colorTipo(catalogo[3].getTipo()),
+                    catalogo[3].getTipo(), Colores.RESET, catalogo[3].getVida(), catalogo[3].getDanho());
             System.out.printf("  %s3.%s %-10s | Tipo: %s%-6s%s | Vida: %-4.0f | Daño máx: %d%n",
-                    ROJO, RESET, catalogo[6].getNombre(), Pekemen.colorTipo(catalogo[6].getTipo()),
-                    catalogo[6].getTipo(), RESET, catalogo[6].getVida(), catalogo[6].getDanho());
-            System.out.printf("%s---------------------------------------------%s%n", CIAN, RESET);
-            System.out.printf("%sTu elección (1-3):%s ", NEGRITA, RESET);
+                    Colores.ROJO, Colores.RESET, catalogo[6].getNombre(), Pekemen.colorTipo(catalogo[6].getTipo()),
+                    catalogo[6].getTipo(), Colores.RESET, catalogo[6].getVida(), catalogo[6].getDanho());
+            System.out.printf("%s---------------------------------------------%s%n", Colores.CIAN, Colores.RESET);
+            System.out.printf("%sTu elección (1-3):%s ", Colores.NEGRITA, Colores.RESET);
             eleccion_pekemen = save.readLine();
             switch (eleccion_pekemen) {
                 case "1":
@@ -198,10 +188,10 @@ public class App {
                     salir = true;
                     break;
                 default:
-                    System.out.printf("%sEscoge entre el 1 y el 3.%s%n", ROJO, RESET);
+                    System.out.printf("%sEscoge entre el 1 y el 3.%s%n", Colores.ROJO, Colores.RESET);
             }
         } while (salir == false);
-        System.out.printf("%s¡Has elegido a %s!%s%n", VERDE, tus_pekemens.getPekemen(0).getNombre(), RESET);
+        System.out.printf("%s¡Has elegido a %s!%s%n", Colores.VERDE, tus_pekemens.getPekemen(0).getNombre(), Colores.RESET);
         return tus_pekemens;
     }
 
@@ -215,7 +205,7 @@ public class App {
             } else if (pekemen_rival == 3) {
                 resultado.setPekemen(0, catalogo[6].clonar());
             } else {
-                System.out.printf("%sError en pekemen del rival.%s%n", ROJO, RESET);
+                System.out.printf("%sError en pekemen del rival.%s%n", Colores.ROJO, Colores.RESET);
             }
         } else if (contador_lider == 2) {
             resultado.setPekemen(0, catalogo[13].clonar());
@@ -244,32 +234,32 @@ public class App {
             boolean envenenar, int contador_ahogar) throws Exception {
         String estado_rival = "";
         if (quemar) {
-            estado_rival = String.format(" %s[QUEMADO]%s", ROJO, RESET);
+            estado_rival = String.format(" %s[QUEMADO]%s", Colores.ROJO, Colores.RESET);
         } else if (envenenar) {
-            estado_rival = String.format(" %s[ENVENENADO]%s", VERDE, RESET);
+            estado_rival = String.format(" %s[ENVENENADO]%s", Colores.VERDE, Colores.RESET);
         } else if (contador_ahogar >= 0 && contador_ahogar <= 3) {
-            estado_rival = String.format(" %s[AHOGÁNDOSE %d/3]%s", CIAN, contador_ahogar, RESET);
+            estado_rival = String.format(" %s[AHOGÁNDOSE %d/3]%s", Colores.CIAN, contador_ahogar, Colores.RESET);
         }
 
-        String texto_pocion = pocion_jugador ? VERDE + "(1 disp.)" + RESET : ROJO + "(0 disp.)" + RESET;
+        String texto_pocion = pocion_jugador ? Colores.VERDE + "(1 disp.)" + Colores.RESET : Colores.ROJO + "(0 disp.)" + Colores.RESET;
 
-        System.out.printf("%n%s---------------------------------------------%s%n", CIAN, RESET);
-        System.out.printf("  %sTU PEKEMEN :%s %-10s [%s%s%s]%n", NEGRITA, RESET, jugador.getNombre(),
-                Pekemen.colorTipo(jugador.getTipo()), jugador.getTipo(), RESET);
-        System.out.printf("  %sVIDA       :%s %s %.2f%n", NEGRITA, RESET, jugador.barraVida(),
+        System.out.printf("%n%s---------------------------------------------%s%n", Colores.CIAN, Colores.RESET);
+        System.out.printf("  %sTU PEKEMEN :%s %-10s [%s%s%s]%n", Colores.NEGRITA, Colores.RESET, jugador.getNombre(),
+                Pekemen.colorTipo(jugador.getTipo()), jugador.getTipo(), Colores.RESET);
+        System.out.printf("  %sVIDA       :%s %s %.2f%n", Colores.NEGRITA, Colores.RESET, jugador.barraVida(),
                 Math.max(0, jugador.getVida()));
-        System.out.printf("  %sRIVAL      :%s %-10s [%s%s%s]%s%n", NEGRITA, RESET, rival.getNombre(),
-                Pekemen.colorTipo(rival.getTipo()), rival.getTipo(), RESET, estado_rival);
-        System.out.printf("  %sVIDA       :%s %s %.2f%n", NEGRITA, RESET, rival.barraVida(),
+        System.out.printf("  %sRIVAL      :%s %-10s [%s%s%s]%s%n", Colores.NEGRITA, Colores.RESET, rival.getNombre(),
+                Pekemen.colorTipo(rival.getTipo()), rival.getTipo(), Colores.RESET, estado_rival);
+        System.out.printf("  %sVIDA       :%s %s %.2f%n", Colores.NEGRITA, Colores.RESET, rival.barraVida(),
                 Math.max(0, rival.getVida()));
-        System.out.printf("%s---------------------------------------------%s%n", CIAN, RESET);
-        System.out.printf("  %s1.%s %-22s %s5.%s Protegerte%n", AMARILLO, RESET, "Atacar", CIAN, RESET);
-        System.out.printf("  %s2.%s Curarte %s      %s6.%s Efecto especial%n", VERDE, RESET, texto_pocion, MORADO,
-                RESET);
-        System.out.printf("  %s3.%s %-22s %s7.%s Cambiar pekemen%n", ROJO, RESET, "Explotar", BLANCO, RESET);
-        System.out.printf("  %s4.%s Atacar fuerte%n", AMARILLO, RESET);
-        System.out.printf("%s---------------------------------------------%s%n", CIAN, RESET);
-        System.out.printf("%sElección:%s ", NEGRITA, RESET);
+        System.out.printf("%s---------------------------------------------%s%n", Colores.CIAN, Colores.RESET);
+        System.out.printf("  %s1.%s %-22s %s5.%s Protegerte%n", Colores.AMARILLO, Colores.RESET, "Atacar", Colores.CIAN, Colores.RESET);
+        System.out.printf("  %s2.%s Curarte %s      %s6.%s Efecto especial%n", Colores.VERDE, Colores.RESET, texto_pocion, Colores.MORADO,
+                Colores.RESET);
+        System.out.printf("  %s3.%s %-22s %s7.%s Cambiar pekemen%n", Colores.ROJO, Colores.RESET, "Explotar", Colores.BLANCO, Colores.RESET);
+        System.out.printf("  %s4.%s Atacar fuerte%n", Colores.AMARILLO, Colores.RESET);
+        System.out.printf("%s---------------------------------------------%s%n", Colores.CIAN, Colores.RESET);
+        System.out.printf("%sElección:%s ", Colores.NEGRITA, Colores.RESET);
         return save.readLine();
     }
 
@@ -277,20 +267,20 @@ public class App {
         int contador = 0;
         Pekemen[] equipo = tus_pekemens.getPekemens();
 
-        System.out.printf("%n%s--- CAMBIAR PEKEMEN ---%s%n", CIAN, RESET);
+        System.out.printf("%n%s--- CAMBIAR PEKEMEN ---%s%n", Colores.CIAN, Colores.RESET);
         while (contador < equipo.length) {
             if (equipo[contador] != null && contador != posicion && equipo[contador].estaVivo()) {
                 String tipo_cand = equipo[contador].getTipo();
                 System.out.printf("¿Quieres cambiar a %s%s%s por %s%s%s [%s%s%s] (Vida: %s%.0f%s)? (si/no): ",
-                        NEGRITA, equipo[posicion].getNombre(), RESET,
-                        NEGRITA, equipo[contador].getNombre(), RESET,
-                        Pekemen.colorTipo(tipo_cand), tipo_cand, RESET,
-                        VERDE, equipo[contador].getVida(), RESET);
+                        Colores.NEGRITA, equipo[posicion].getNombre(), Colores.RESET,
+                        Colores.NEGRITA, equipo[contador].getNombre(), Colores.RESET,
+                        Pekemen.colorTipo(tipo_cand), tipo_cand, Colores.RESET,
+                        Colores.VERDE, equipo[contador].getVida(), Colores.RESET);
                 String cambiar = save.readLine();
 
                 if (cambiar.equalsIgnoreCase("si")) {
                     posicion = contador;
-                    System.out.printf("%s¡Adelante %s!%s%n", VERDE, equipo[posicion].getNombre(), RESET);
+                    System.out.printf("%s¡Adelante %s!%s%n", Colores.VERDE, equipo[posicion].getNombre(), Colores.RESET);
                     contador = 99;
                 }
             }
@@ -377,9 +367,9 @@ public class App {
             mostrarTitulo("MUNDO ABIERTO (SIGUIENTE LÍDER: " + contador_lider + "/5)");
             tus_pekemens.mostrar();
             System.out.printf("¿Qué quieres hacer?%n");
-            System.out.printf("  %s1.%s Luchar contra el líder %d%n", ROJO, RESET, contador_lider);
-            System.out.printf("  %s2.%s Buscar pekemens salvajes%n", VERDE, RESET);
-            System.out.printf("%sElección:%s ", NEGRITA, RESET);
+            System.out.printf("  %s1.%s Luchar contra el líder %d%n", Colores.ROJO, Colores.RESET, contador_lider);
+            System.out.printf("  %s2.%s Buscar pekemens salvajes%n", Colores.VERDE, Colores.RESET);
+            System.out.printf("%sElección:%s ", Colores.NEGRITA, Colores.RESET);
             eleccion = save.readLine();
 
             switch (eleccion) {
@@ -392,12 +382,12 @@ public class App {
                     Pekemen salvaje = catalogo[indiceSalvaje].clonar();
                     String tipo_salvaje = salvaje.getTipo();
                     System.out.printf("%n%s¡Ha aparecido un %s%s%s [%s%s%s] (Vida: %.0f, EXP: %d)!%s%n",
-                            AMARILLO, NEGRITA, salvaje.getNombre(), RESET + AMARILLO,
-                            Pekemen.colorTipo(tipo_salvaje), tipo_salvaje, RESET + AMARILLO,
-                            salvaje.getVida(), salvaje.getExperienciaDa(), RESET);
+                            Colores.AMARILLO, Colores.NEGRITA, salvaje.getNombre(), Colores.RESET + Colores.AMARILLO,
+                            Pekemen.colorTipo(tipo_salvaje), tipo_salvaje, Colores.RESET + Colores.AMARILLO,
+                            salvaje.getVida(), salvaje.getExperienciaDa(), Colores.RESET);
                     System.out.printf("¿Qué quieres hacer?  %s1.%s Combatir (ganar EXP)  |  %s2.%s Capturar%n",
-                            ROJO, RESET, CIAN, RESET);
-                    System.out.printf("%sElección:%s ", NEGRITA, RESET);
+                            Colores.ROJO, Colores.RESET, Colores.CIAN, Colores.RESET);
+                    System.out.printf("%sElección:%s ", Colores.NEGRITA, Colores.RESET);
                     eleccion_salvaje = save.readLine();
 
                     switch (eleccion_salvaje) {
@@ -410,10 +400,10 @@ public class App {
                                 if (ram.nextInt(100) < 60) {
                                     tus_pekemens.agregarPekemen(salvaje);
                                     System.out.printf("%s¡Le has capturado! %s se une a tu equipo.%s%n",
-                                            VERDE, salvaje.getNombre(), RESET);
+                                            Colores.VERDE, salvaje.getNombre(), Colores.RESET);
                                 } else {
                                     System.out.printf("%sNo le has capturado, el %s salvaje escapó.%s%n",
-                                            ROJO, salvaje.getNombre(), RESET);
+                                            Colores.ROJO, salvaje.getNombre(), Colores.RESET);
                                 }
                             } else {
                                 contador = 0;
@@ -421,36 +411,36 @@ public class App {
                                 while (contador < miembros.length) {
                                     System.out.printf(
                                             "En la posición %d está %s%s%s (Nivel %d). ¿Le quieres cambiar? (si/no): ",
-                                            (contador + 1), NEGRITA, miembros[contador].getNombre(), RESET,
+                                            (contador + 1), Colores.NEGRITA, miembros[contador].getNombre(), Colores.RESET,
                                             miembros[contador].getNivel());
                                     equipo = save.readLine();
                                     if (equipo.equalsIgnoreCase("si")) {
                                         if (ram.nextInt(100) < 70) {
                                             System.out.printf("%s¡Le has capturado! %s reemplaza a %s.%s%n",
-                                                    VERDE, salvaje.getNombre(), miembros[contador].getNombre(), RESET);
+                                                    Colores.VERDE, salvaje.getNombre(), miembros[contador].getNombre(), Colores.RESET);
                                             tus_pekemens.setPekemen(contador, salvaje);
                                         } else {
                                             System.out.printf("%sNo le has capturado, el %s salvaje escapó.%s%n",
-                                                    ROJO, salvaje.getNombre(), RESET);
+                                                    Colores.ROJO, salvaje.getNombre(), Colores.RESET);
                                         }
                                         contador = 99;
                                     } else if (equipo.equalsIgnoreCase("no")) {
                                         contador++;
                                     } else {
-                                        System.out.printf("%sResponde 'si' o 'no'.%s%n", ROJO, RESET);
+                                        System.out.printf("%sResponde 'si' o 'no'.%s%n", Colores.ROJO, Colores.RESET);
                                     }
                                 }
                             }
                             break;
 
                         default:
-                            System.out.printf("%sElige 1 o 2.%s%n", ROJO, RESET);
+                            System.out.printf("%sElige 1 o 2.%s%n", Colores.ROJO, Colores.RESET);
                             break;
                     }
                     break;
 
                 default:
-                    System.out.printf("%sElige 1 o 2.%s%n", ROJO, RESET);
+                    System.out.printf("%sElige 1 o 2.%s%n", Colores.ROJO, Colores.RESET);
                     break;
             }
         } while (!lider);
@@ -508,7 +498,7 @@ public class App {
                         historia = false;
                         break;
                     case "3":
-                        System.out.printf("%n%s¡Hasta pronto! Gracias por jugar a PEKEMEN.%s%n", CIAN, RESET);
+                        System.out.printf("%n%s¡Hasta pronto! Gracias por jugar a PEKEMEN.%s%n", Colores.CIAN, Colores.RESET);
                         huir = true;
                         break;
                     case "4":
@@ -531,7 +521,7 @@ public class App {
                     posicion_rival = 0;
                     pocion_jugador = true;
                     pocion_rival = true;
-                    contador_ahogar = 9;
+                    contador_ahogar = 1;
                     quemar = false;
                     envenenar = false;
                     perder = false;
@@ -546,15 +536,15 @@ public class App {
                             : "COMBATE SINGULAR";
                     mostrarTitulo(titulo_combate);
 
-                    String texto_ventaja = ventajaJugador > 1.0 ? VERDE + "x1.25 (¡Ventaja!)" + RESET
-                            : (ventajaJugador < 1.0 ? ROJO + "x0.75 (Desventaja)" + RESET
-                                    : BLANCO + "x1.00 (Neutral)" + RESET);
+                    String texto_ventaja = ventajaJugador > 1.0 ? Colores.VERDE + "x1.25 (¡Ventaja!)" + Colores.RESET
+                            : (ventajaJugador < 1.0 ? Colores.ROJO + "x0.75 (Desventaja)" + Colores.RESET
+                                    : Colores.BLANCO + "x1.00 (Neutral)" + Colores.RESET);
                     System.out.printf("  Tu Pekemen : %s%s%s [%s%s%s]%n",
-                            NEGRITA, jugador.getNombre(), RESET,
-                            Pekemen.colorTipo(jugador.getTipo()), jugador.getTipo(), RESET);
+                            Colores.NEGRITA, jugador.getNombre(), Colores.RESET,
+                            Pekemen.colorTipo(jugador.getTipo()), jugador.getTipo(), Colores.RESET);
                     System.out.printf("  Rival      : %s%s%s [%s%s%s]%n",
-                            NEGRITA, rival.getNombre(), RESET,
-                            Pekemen.colorTipo(rival.getTipo()), rival.getTipo(), RESET);
+                            Colores.NEGRITA, rival.getNombre(), Colores.RESET,
+                            Pekemen.colorTipo(rival.getTipo()), rival.getTipo(), Colores.RESET);
                     System.out.printf("  Efectividad: %s%n", texto_ventaja);
 
                     // ataques
@@ -564,16 +554,16 @@ public class App {
                             case "1":
                                 danho_echo = jugador.atacar(rival, ventajaJugador, ram);
                                 System.out.printf("%sHas atacado a %s causando %.2f de daño.%s%n",
-                                        CIAN, rival.getNombre(), danho_echo, RESET);
+                                        Colores.CIAN, rival.getNombre(), danho_echo, Colores.RESET);
                                 break;
                             case "2":
                                 if (pocion_jugador) {
-                                    System.out.printf("%sHas usado tu poción (+20 de vida).%s%n", VERDE, RESET);
+                                    System.out.printf("%sHas usado tu poción (+20 de vida).%s%n", Colores.VERDE, Colores.RESET);
                                     jugador.curar();
                                     pocion_jugador = false;
                                 } else {
                                     System.out.printf("%sNo te has podido curar porque no tienes pociones.%s%n",
-                                            ROJO, RESET);
+                                            Colores.ROJO, Colores.RESET);
                                 }
                                 break;
                             case "3":
@@ -581,42 +571,42 @@ public class App {
                                 jugador.setVida(jugador.getVida() / 2);
                                 System.out.printf(
                                         "%s¡Has explotado! Derribas a %s sacrificando la mitad de tu vida.%s%n",
-                                        ROJO, rival.getNombre(), RESET);
+                                        Colores.ROJO, rival.getNombre(), Colores.RESET);
                                 break;
                             case "4":
                                 if (ram.nextInt(100) < 40) {
                                     danho_echo = jugador.calcularDanho(ventajaJugador, ram) * 2;
                                     rival.recibirDano(danho_echo);
                                     System.out.printf("%s¡Ataque fuerte acertado! Causas %.2f de daño a %s.%s%n",
-                                            AMARILLO, danho_echo, rival.getNombre(), RESET);
+                                            Colores.AMARILLO, danho_echo, rival.getNombre(), Colores.RESET);
                                 } else {
-                                    System.out.printf("%s¡Ha fallado el ataque fuerte!%s%n", ROJO, RESET);
+                                    System.out.printf("%s¡Ha fallado el ataque fuerte!%s%n", Colores.ROJO, Colores.RESET);
                                 }
                                 break;
                             case "5":
-                                System.out.printf("%sTe has protegido durante este turno.%s%n", CIAN, RESET);
+                                System.out.printf("%sTe has protegido durante este turno.%s%n", Colores.CIAN, Colores.RESET);
                                 break;
                             case "6":
                                 if (jugador.getTipo().equals(FUEGO) && !rival.getTipo().equals(FUEGO)) {
-                                    System.out.printf("%s¡Has quemado a %s!%s%n", ROJO, rival.getNombre(), RESET);
+                                    System.out.printf("%s¡Has quemado a %s!%s%n", Colores.ROJO, rival.getNombre(), Colores.RESET);
                                     quemar = true;
                                 } else if (jugador.getTipo().equals(PLANTA) && !rival.getTipo().equals(PLANTA)) {
-                                    System.out.printf("%s¡Has envenenado a %s!%s%n", VERDE, rival.getNombre(), RESET);
+                                    System.out.printf("%s¡Has envenenado a %s!%s%n", Colores.VERDE, rival.getNombre(), Colores.RESET);
                                     envenenar = true;
                                 } else if (jugador.getTipo().equals(AGUA) && !rival.getTipo().equals(AGUA)) {
                                     System.out.printf("%s¡Has comenzado a ahogar a %s!%s%n",
-                                            CIAN, rival.getNombre(), RESET);
-                                    contador_ahogar = 0;
+                                            Colores.CIAN, rival.getNombre(), Colores.RESET);
+                                    contador_ahogar = 1;
                                 } else {
                                     System.out.printf("%sEl efecto especial no tuvo efecto sobre %s.%s%n",
-                                            AMARILLO, rival.getNombre(), RESET);
+                                            Colores.AMARILLO, rival.getNombre(), Colores.RESET);
                                 }
                                 break;
                             case "7":
                                 if (!tus_pekemens.hayDisponibles(posicion)) {
                                     System.out.printf(
                                             "%sNo tienes otros Pekemens disponibles con vida para cambiar.%s%n",
-                                            ROJO, RESET);
+                                            Colores.ROJO, Colores.RESET);
                                 } else {
                                     int nueva_pos = cambiarPekemen(tus_pekemens, posicion);
                                     if (nueva_pos != posicion) {
@@ -624,7 +614,7 @@ public class App {
                                         jugador = tus_pekemens.getPekemen(posicion);
                                         quemar = false;
                                         envenenar = false;
-                                        contador_ahogar = 9;
+                                        contador_ahogar = 1;
                                         ventajaJugador = jugador.ventajaTipo(rival);
                                         ventajaRival = rival.ventajaTipo(jugador);
                                     }
@@ -632,23 +622,23 @@ public class App {
                                 break;
 
                             default:
-                                System.out.printf("%sPor favor, elige una opción válida del 1 al 7.%s%n", ROJO, RESET);
+                                System.out.printf("%sPor favor, elige una opción válida del 1 al 7.%s%n", Colores.ROJO, Colores.RESET);
                         }
 
                         if (quemar) {
                             rival.recibirDano(15);
                             System.out.printf("%s%s sufre 15 de daño por quemadura.%s%n",
-                                    ROJO, rival.getNombre(), RESET);
+                                    Colores.ROJO, rival.getNombre(), Colores.RESET);
                         } else if (envenenar) {
                             rival.recibirDano(25);
                             System.out.printf("%s%s sufre 25 de daño por veneno.%s%n",
-                                    VERDE, rival.getNombre(), RESET);
+                                    Colores.VERDE, rival.getNombre(), Colores.RESET);
                         } else if (contador_ahogar >= 0 && contador_ahogar <= 2) {
                             contador_ahogar++;
                             System.out.printf("%s%s se está ahogando (turno %d/3).%s%n",
-                                    CIAN, rival.getNombre(), contador_ahogar, RESET);
+                                    Colores.CIAN, rival.getNombre(), contador_ahogar, Colores.RESET);
                         } else if (contador_ahogar == 3) {
-                            System.out.printf("%s¡El rival se ha ahogado!%s%n", CIAN, RESET);
+                            System.out.printf("%s¡El rival se ha ahogado!%s%n", Colores.CIAN, Colores.RESET);
                             rival.setVida(0);
                         }
 
@@ -659,29 +649,29 @@ public class App {
                                 pocion_rival = false;
                                 rival.curar();
                                 System.out.printf("%sEl rival (%s) usa una poción (+20 de vida).%s%n",
-                                        AMARILLO, rival.getNombre(), RESET);
+                                        Colores.AMARILLO, rival.getNombre(), Colores.RESET);
                             } else if (rival.getVida() <= 10 && ram.nextInt(100) < 90 && !eleccion.equals("5")) {
                                 jugador.setVida(0);
                                 rival.setVida(rival.getVida() / 2);
                                 System.out.printf("%s¡El rival (%s) ha explotado y te debilita al instante!%s%n",
-                                        ROJO, rival.getNombre(), RESET);
+                                        Colores.ROJO, rival.getNombre(), Colores.RESET);
                             } else {
                                 if (!eleccion.equals("5")) {
                                     danho_echo = rival.calcularDanho(ventajaRival, ram);
                                     double danho_rival = quemar ? Math.max(0, danho_echo - 10) : danho_echo;
                                     jugador.recibirDano(danho_rival);
                                     System.out.printf("%sEl rival (%s) te ataca y causa %.2f de daño.%s%n",
-                                            ROJO, rival.getNombre(), danho_rival, RESET);
+                                            Colores.ROJO, rival.getNombre(), danho_rival, Colores.RESET);
                                 } else {
                                     System.out.printf("%s¡Has bloqueado el ataque de %s!%s%n",
-                                            CIAN, rival.getNombre(), RESET);
+                                            Colores.CIAN, rival.getNombre(), Colores.RESET);
                                 }
                             }
                         }
 
                         if (!jugador.estaVivo()) {
                             System.out.printf("%n%s¡Tu %s ha sido derrotado!%s%n",
-                                    ROJO, jugador.getNombre(), RESET);
+                                    Colores.ROJO, jugador.getNombre(), Colores.RESET);
 
                             if (!tus_pekemens.tenerVivos()) {
                                 perder = true;
@@ -692,14 +682,14 @@ public class App {
                                     if (pos_tras_muerte == posicion) {
                                         System.out.printf(
                                                 "%sDebes elegir un Pekemen con vida para continuar el combate.%s%n",
-                                                AMARILLO, RESET);
+                                                Colores.AMARILLO, Colores.RESET);
                                     }
                                 }
                                 posicion = pos_tras_muerte;
                                 jugador = tus_pekemens.getPekemen(posicion);
                                 quemar = false;
                                 envenenar = false;
-                                contador_ahogar = 9;
+                                contador_ahogar = 1;
                                 ventajaJugador = jugador.ventajaTipo(rival);
                                 ventajaRival = rival.ventajaTipo(jugador);
                                 perder = false;
@@ -707,7 +697,7 @@ public class App {
 
                         } else if (!rival.estaVivo()) {
                             System.out.printf("%n%s¡El %s del rival ha sido derrotado!%s%n",
-                                    VERDE, rival.getNombre(), RESET);
+                                    Colores.VERDE, rival.getNombre(), Colores.RESET);
 
                             if (!pekemens_rival.tenerVivos()) {
                                 perder = true;
@@ -717,13 +707,13 @@ public class App {
                                 pocion_rival = true;
                                 quemar = false;
                                 envenenar = false;
-                                contador_ahogar = 9;
+                                contador_ahogar = 1;
                                 ventajaJugador = jugador.ventajaTipo(rival);
                                 ventajaRival = rival.ventajaTipo(jugador);
 
                                 System.out.printf("%s¡El rival envía a %s [%s%s%s]!%s%n",
-                                        AMARILLO, rival.getNombre(), Pekemen.colorTipo(rival.getTipo()),
-                                        rival.getTipo(), RESET + AMARILLO, RESET);
+                                        Colores.AMARILLO, rival.getNombre(), Pekemen.colorTipo(rival.getTipo()),
+                                        rival.getTipo(), Colores.RESET + Colores.AMARILLO, Colores.RESET);
                                 perder = false;
                             }
                         }
@@ -734,13 +724,13 @@ public class App {
                         historia = false;
                     } else {
                         System.out.printf("%n%s%s=============================================%s%n",
-                                NEGRITA, VERDE, RESET);
-                        System.out.printf("%s%s  ¡HAS GANADO EL COMBATE!%s%n", NEGRITA, VERDE, RESET);
+                                Colores.NEGRITA, Colores.VERDE, Colores.RESET);
+                        System.out.printf("%s%s  ¡HAS GANADO EL COMBATE!%s%n", Colores.NEGRITA, Colores.VERDE, Colores.RESET);
                         System.out.printf("%s%s=============================================%s%n",
-                                NEGRITA, VERDE, RESET);
+                                Colores.NEGRITA, Colores.VERDE, Colores.RESET);
                         if (historia && contador_lider == 5) {
                             System.out.printf("%s%s¡FELICIDADES! Todos los rivales han sido vencidos.%s%n",
-                                    NEGRITA, AMARILLO, RESET);
+                                    Colores.NEGRITA, Colores.AMARILLO, Colores.RESET);
                             historia = false;
                         }
                         if (historia) {

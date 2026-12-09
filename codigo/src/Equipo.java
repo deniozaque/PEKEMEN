@@ -1,13 +1,6 @@
 import java.util.Arrays;
 
 public class Equipo {
-    // constantes
-    private static final String RESET = "\u001B[0m";
-    private static final String NEGRITA = "\u001B[1m";
-    private static final String CIAN = "\u001B[36m";
-    private static final String VERDE = "\u001B[32m";
-    private static final String MORADO = "\u001B[35m";
-
     // Atributos
     private Pekemen[] pekemens;
 
@@ -90,24 +83,24 @@ public class Equipo {
     }
 
     public void mostrar() {
-        System.out.printf("%n%s%s--- TU EQUIPO ---%s%n", NEGRITA, CIAN, RESET);
+        System.out.printf("%n%s%s--- TU EQUIPO ---%s%n", Colores.NEGRITA, Colores.CIAN, Colores.RESET);
         for (int i = 0; i < this.pekemens.length; i++) {
             if (this.pekemens[i] != null) {
                 String tipo = this.pekemens[i].getTipo();
                 System.out.printf("  %d. %s%-10s%s | Tipo: %s%-6s%s | Vida: %-5.0f | Nivel: %-2d | Exp: %d/100%n",
                         (i + 1),
-                        NEGRITA, this.pekemens[i].getNombre(), RESET,
-                        Pekemen.colorTipo(tipo), tipo, RESET,
+                        Colores.NEGRITA, this.pekemens[i].getNombre(), Colores.RESET,
+                        Pekemen.colorTipo(tipo), tipo, Colores.RESET,
                         this.pekemens[i].getVida(),
                         this.pekemens[i].getNivel(),
                         this.pekemens[i].getExperienciaTiene());
             }
         }
-        System.out.printf("%s-----------------%s%n", CIAN, RESET);
+        System.out.printf("%s-----------------%s%n", Colores.CIAN, Colores.RESET);
     }
 
     public void repartirExperiencia(int exp_ganada, Pekemen[] catalogo) {
-        System.out.printf("%s¡Has derrotado al Pekemen salvaje! Tu equipo gana +%d EXP.%s%n", VERDE, exp_ganada, RESET);
+        System.out.printf("%s¡Has derrotado al Pekemen salvaje! Tu equipo gana +%d EXP.%s%n", Colores.VERDE, exp_ganada, Colores.RESET);
         for (int i = 0; i < this.pekemens.length; i++) {
             if (this.pekemens[i] != null) {
                 int nivelAnterior = this.pekemens[i].getNivel();
@@ -118,7 +111,7 @@ public class Equipo {
                     if (num != 3 && num != 6 && num != 9 && num != 10
                             && num != 13 && num != 15 && num != 17 && num != 19) {
                         System.out.printf("%s¡ENHORABUENA! %s ha evolucionado a %s!%s%n",
-                                MORADO, this.pekemens[i].getNombre(), catalogo[num].getNombre(), RESET);
+                                Colores.MORADO, this.pekemens[i].getNombre(), catalogo[num].getNombre(), Colores.RESET);
                         this.pekemens[i] = catalogo[num].clonar();
                         this.pekemens[i].setNivel(0);
                     }

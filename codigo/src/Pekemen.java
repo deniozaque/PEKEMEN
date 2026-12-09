@@ -2,16 +2,9 @@ import java.util.Random;
 
 public class Pekemen {
     // constantes
-    private static final String RESET = "\u001B[0m";
-    private static final String ROJO = "\u001B[31m";
-    private static final String VERDE = "\u001B[32m";
-    private static final String AMARILLO = "\u001B[33m";
-    private static final String CIAN = "\u001B[36m";
-    private static final String BLANCO = "\u001B[37m";
     private static final String FUEGO = "fuego";
     private static final String AGUA = "agua";
     private static final String PLANTA = "planta";
-    private static final String NORMAL = "normal";
     private static final double CRITICO = 1.1;
 
     // Atributos
@@ -108,13 +101,13 @@ public class Pekemen {
 
     public static String colorTipo(String tipo) {
         if (tipo.equals(FUEGO)) {
-            return ROJO;
+            return Colores.ROJO;
         } else if (tipo.equals(AGUA)) {
-            return CIAN;
+            return Colores.CIAN;
         } else if (tipo.equals(PLANTA)) {
-            return VERDE;
+            return Colores.VERDE;
         } else {
-            return BLANCO;
+            return Colores.BLANCO;
         }
     }
 
@@ -137,13 +130,13 @@ public class Pekemen {
     public String barraVida() {
         double vida = this.getVida();
         int bloques = Math.max(0, (int) Math.ceil(vida / 10.0));
-        String color = VERDE;
+        String color = Colores.VERDE;
         if (vida <= 20) {
-            color = ROJO;
+            color = Colores.ROJO;
         } else if (vida <= 40) {
-            color = AMARILLO;
+            color = Colores.AMARILLO;
         }
-        return "[" + color + "#".repeat(bloques) + RESET + "]";
+        return "[" + color + "#".repeat(bloques) + Colores.RESET + "]";
     }
 
     public double ventajaTipo(Pekemen rival) {
@@ -158,8 +151,6 @@ public class Pekemen {
                 || (tipo_jugador.equals(FUEGO) && tipo_rival.equals(AGUA))
                 || ((tipo_jugador.equals(AGUA) && tipo_rival.equals(PLANTA)))) {
             ventaja = 0.75;
-        } else if (tipo_jugador.equals(tipo_rival) || tipo_jugador.equals(NORMAL) || tipo_rival.equals(NORMAL)) {
-            ventaja = 1.0;
         } else {
             ventaja = 1.0;
         }
@@ -171,7 +162,7 @@ public class Pekemen {
         if (ram.nextInt(100) < 10) {
             potencia = (ram.nextDouble(this.danho) + 1) * 10;
             danho_echo = potencia * ventaja * CRITICO;
-            System.out.printf("%s¡GOLPE CRÍTICO!%s%n", AMARILLO, RESET);
+            System.out.printf("%s¡GOLPE CRÍTICO!%s%n", Colores.AMARILLO, Colores.RESET);
         } else {
             potencia = (ram.nextDouble(this.danho) + 1) * 10;
             danho_echo = potencia * ventaja;
@@ -191,7 +182,7 @@ public class Pekemen {
             this.nivel++;
             this.experienciaTiene -= 100;
             System.out.printf("%s¡%s ha subido al nivel %d!%s%n",
-                    AMARILLO, this.nombre, this.nivel, RESET);
+                    Colores.AMARILLO, this.nombre, this.nivel, Colores.RESET);
         }
     }
 
