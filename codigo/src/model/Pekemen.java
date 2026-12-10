@@ -1,4 +1,6 @@
+package model;
 import java.util.Random;
+import util.Constantes;
 
 public class Pekemen {
     // constantes

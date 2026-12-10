@@ -1,12 +1,11 @@
-/*
-Autor: Jorge
-Fecha: 2026/27
-Descripción: El juego Pekemen trata de que el jugador elige un elemento para enfrentarse a la máquina en una batalla individual o en un modo historia. Durante el combate, puedes atacar y otras opciones.
-*/
-
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.Random;
+import model.Equipo;
+import model.Pekemen;
+import util.Constantes;
+import util.LectorConsola;
+import util.Listado;
 
 public class App {
 
@@ -235,13 +234,13 @@ public class App {
         return tusPekemens.tenerVivos();
     }
 
-    public static void mostrarTitulo(String titulo) {
+    private static void mostrarTitulo(String titulo) {
         System.out.printf("%n%s%s=============================================%s%n", Constantes.NEGRITA, Constantes.CIAN, Constantes.RESET);
         System.out.printf("%s%s  %s%s%n", Constantes.NEGRITA, Constantes.AMARILLO, titulo, Constantes.RESET);
         System.out.printf("%s%s=============================================%s%n", Constantes.NEGRITA, Constantes.CIAN, Constantes.RESET);
     }
 
-    public static void manual(BufferedReader save) throws Exception {
+    private static void manual(BufferedReader save) throws Exception {
         String opcion, opcionModo;
 
         do {
@@ -322,7 +321,7 @@ public class App {
         } while (!opcion.equals("3"));
     }
 
-    public static String preguntaHistoria(BufferedReader save) throws Exception {
+    private static String preguntaHistoria(BufferedReader save) throws Exception {
         String eleccion;
         do {
             mostrarTitulo("PEKEMEN - MENÚ PRINCIPAL");
@@ -343,7 +342,7 @@ public class App {
         return eleccion;
     }
 
-    public static Equipo elegirPekemen(Pekemen[] catalogo, BufferedReader save) throws Exception {
+    private static Equipo elegirPekemen(Pekemen[] catalogo, BufferedReader save) throws Exception {
         boolean salir = false;
         Equipo tusPekemens = new Equipo();
         String eleccionPekemen;
@@ -382,7 +381,7 @@ public class App {
         return tusPekemens;
     }
 
-    public static Equipo rival(int contadorLider, Pekemen[] catalogo, int pekemenRival) {
+    private static Equipo rival(int contadorLider, Pekemen[] catalogo, int pekemenRival) {
         Equipo resultado = new Equipo();
         if (contadorLider == 1) {
             if (pekemenRival == 1) {
@@ -417,7 +416,7 @@ public class App {
         return resultado;
     }
 
-    public static String ataqueJugador(Pekemen jugador, Pekemen rival, boolean pocionJugador, String estadoRival,
+    private static String ataqueJugador(Pekemen jugador, Pekemen rival, boolean pocionJugador, String estadoRival,
             int contadorAhogar, BufferedReader save) throws Exception {
         String etiquetaEstado = "";
         if (estadoRival.equals("quemar")) {
@@ -450,7 +449,7 @@ public class App {
                 String.format("%sElección:%s ", Constantes.NEGRITA, Constantes.RESET), save);
     }
 
-    public static int cambiarPekemen(Equipo tusPekemens, int posicion, BufferedReader save) throws Exception {
+    private static int cambiarPekemen(Equipo tusPekemens, int posicion, BufferedReader save) throws Exception {
         int contador = 0;
         Pekemen[] equipo = tusPekemens.getPekemens();
 
@@ -477,7 +476,7 @@ public class App {
         return posicion;
     }
 
-    public static int salvaje(Random ram, int contadorLider) {
+    private static int salvaje(Random ram, int contadorLider) {
         contadorLider--;
         if (contadorLider == 1) {
             if (ram.nextInt(100) < 60) {
@@ -546,7 +545,7 @@ public class App {
         }
     }
 
-    public static void mundoAbierto(Pekemen[] catalogo, Equipo tusPekemens, int contadorLider, BufferedReader save, Random ram) throws Exception {
+    private static void mundoAbierto(Pekemen[] catalogo, Equipo tusPekemens, int contadorLider, BufferedReader save, Random ram) throws Exception {
         int indiceSalvaje, contador;
         String equipo, eleccionSalvaje, eleccion;
         boolean lider = false;

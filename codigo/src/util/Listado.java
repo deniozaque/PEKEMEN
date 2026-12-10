@@ -1,17 +1,20 @@
+package util;
+import model.Pekemen;
+
 public class Listado {
     // Índices del catálogo
-    public static final int NUMERO = 0;
-    public static final int NOMBRE = 1;
-    public static final int TIPO = 2;
-    public static final int VIDA = 3;
-    public static final int NIVEL = 4;
-    public static final int DANHO = 5;
-    public static final int EXPERIENCIA = 6;
-    public static final int EXP_DA = 7;
+    private static final int NUMERO = 0;
+    private static final int NOMBRE = 1;
+    private static final int TIPO = 2;
+    private static final int VIDA = 3;
+    private static final int NIVEL = 4;
+    private static final int DANHO = 5;
+    private static final int EXPERIENCIA = 6;
+    private static final int EXP_DA = 7;
 
     // Catálogo de pekemens
     // numero, nombre, tipo, vida, nivel, daño maximo, experiencia que tiene, experiencia que da
-    public static final String[][] LISTA_PEKEMENS = {
+    private static final String[][] LISTA_PEKEMENS = {
             { "1", "Peplet", Constantes.AGUA, "40", "0", "2", "0", "40" },
             { "2", "Prenplet", Constantes.AGUA, "70", "0", "4", "0", "60" },
             { "3", "Enpeleen", Constantes.AGUA, "100", "0", "6", "0", "75" },
