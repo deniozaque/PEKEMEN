@@ -1,55 +1,92 @@
 # Juego de Pekemen
 
-Juego de rol y combates por turnos para consola desarrollado en Java. El jugador gestiona un equipo de criaturas (Pekemens), aprovecha ventajas elementales, combate contra entrenadores y líderes de gimnasio, captura criaturas salvajes y evoluciona su estrategia a lo largo de la historia.
+Juego de rol y combates por turnos para consola desarrollado en Java. El jugador gestiona un equipo de criaturas (Pekemens), aprovecha las ventajas elementales, combate contra líderes de gimnasio y contra su rival, captura criaturas salvajes y las hace evolucionar.
 
 ---
 
-## Modos de juego
+## Menú principal
 
-1. **Modo historia**:
-   - **Elección inicial**: Elige entre los tres iniciales elementales: *Peplet* (Agua), *Terteg* (Planta) o *Chemchemp* (Fuego).
-   - **Primer combate**: Enfrentamiento introductorio contra tu rival.
-   - **Mundo y entrenamiento**: Entre combates puedes elegir entre:
-     - **Pekemens salvajes**: Puedes combatirlos para ganar experiencia y subir de nivel, o intentar **capturarlos** para incorporarlos a tu equipo (máximo 6 Pekemens).
-     - **Líderes de gimnasio**: Desafía en orden a los tres líderes elementales:
-       1. **Líder Agua**: Tepexes, Peplet y Mereene.
-       2. **Líder Fuego**: Menferme, Slegme y Megcerge.
-       3. **Líder Planta**: Terterra, Cecnee y Cecterne.
-   - **Combate final contra el rival**: Tras superar a los tres líderes, te enfrentarás al rival en una batalla decisiva contra su equipo completo de 6 Pekemens (incluyendo a su inicial).
-2. **Combate singular**: Un combate rápido e individual 1 vs 1 contra la máquina.
-3. **Salir**: Cierra el juego.
+1. **Modo historia**: aventura de 5 combates con captura y evolución.
+2. **Combate singular**: un combate de tu inicial contra un inicial elegido al azar por la máquina.
+3. **Salir**: cierra el juego.
+4. **Manual**: explica los modos de juego, los ataques y los Pekemens salvajes.
+
+En ambos modos eliges primero tu inicial: *Peplet* (Agua), *Terteg* (Planta) o *Chemchemp* (Fuego).
 
 ---
 
-## Opciones durante el combate
+## Modo historia
 
-En cada turno puedes seleccionar una de las 7 acciones disponibles:
+| Combate | Rival | Equipo |
+| :-: | :--- | :--- |
+| 1 | Tu rival | Un inicial al azar |
+| 2 | Líder Agua | Tepexes, Peplet, Mereene |
+| 3 | Líder Fuego | Menferme, Slegme, Megcerge |
+| 4 | Líder Planta | Terterra, Cecnee, Cecterne |
+| 5 | Rival final | Bedef, Lexrrey, Mereene, Megcerge, Cecterne y la última evolución de su inicial |
 
-- **1. Atacar**: Ataque estándar basado en la fuerza del Pekemen y las ventajas de tipo, con un 10% de probabilidad de asestar un golpe crítico ($\times 1.1$).
-- **2. Curarte**: Restaura 20 puntos de vida usando una poción (1 disponible por combate).
-- **3. Explotar**: Sacrifica la mitad de tu vida actual para debilitar instantáneamente al Pekemen rival.
-- **4. Atacar fuerte**: Ejecuta un golpe con el doble de potencia, pero con un 60% de probabilidad de fallar.
-- **5. Protegerte**: Te proteges durante el turno, bloqueando el daño del rival.
-- **6. Efecto especial**: Aplica un estado alterado sobre el rival según el tipo elemental de tu Pekemen:
-  - **Fuego (Quemar)**: El rival pierde 15 de vida en cada turno y su ataque se reduce en 10 puntos.
-  - **Planta (Envenenar)**: El rival pierde 25 de vida en cada turno.
-  - **Agua (Ahogar)**: Contador de 3 turnos tras los cuales el rival queda debilitado automáticamente.
-- **7. Cambiar pekemen**: Permite cambiar tu Pekemen activo por otro miembro con vida de tu equipo durante el combate, recalculando ventajas elementales y reiniciando estados alterados.
+Después de cada victoria tu equipo recupera toda la vida y pasas al **mundo abierto**, donde puedes luchar contra el siguiente rival o buscar Pekemens salvajes. Si pierdes un combate, vuelves al menú principal.
+
+### Pekemens salvajes
+
+Al encontrar uno puedes elegir:
+
+- **Combatir**: la victoria es automática y todos los miembros del equipo ganan la experiencia que da el salvaje.
+- **Capturar**: 60 % de éxito si hay hueco. Con el equipo lleno (6), puedes reemplazar a un miembro, con un 70 % de éxito.
+
+Las especies que pueden aparecer aumentan según avanzas:
+
+| Antes del combate | Pueden aparecer |
+| :-: | :--- |
+| 2 | Bedef, Shex, Lexe, Lexrrey |
+| 3 | Los anteriores, Tepexes y Mereene |
+| 4 | Los anteriores, Slegme y Megcerge |
+| 5 | Los anteriores, Cecnee y Cecterne |
+
+### Niveles y evolución
+
+La experiencia se obtiene de los Pekemens salvajes. Cada 100 puntos se sube un nivel (máximo 5). Al llegar al nivel 5, el Pekemen evoluciona (si tiene evolución) y vuelve al nivel 0.
+
+- Peplet → Prenplet → Enpeleen
+- Terteg → Tercel → Terterra
+- Chemchemp → Menferme → Enfermet
+- Shex → Lexe → Lexrrey
+- Tepexes → Mereene
+- Slegme → Megcerge
+- Cecnee → Cecterne
+
+Bedef no evoluciona.
 
 ---
 
-## Mecánica de debilitamiento y cambios
+## Acciones durante el combate
 
-- **Debilitamiento del jugador**: Si tu Pekemen activo cae a 0 puntos de vida, el juego comprueba si quedan otros miembros con vida en tu equipo. De ser así, podrás elegir cuál enviar al combate. Solo serás derrotado si todo tu equipo es debilitado.
-- **Debilitamiento del rival / líderes**: Cuando derrotas al Pekemen del rival o de un líder, este enviará automáticamente a su siguiente criatura disponible hasta agotar su equipo.
+1. **Atacar**: daño aleatorio según la fuerza del Pekemen y la ventaja de tipo, con un 10 % de golpe crítico (×1,1).
+2. **Curarte**: recupera 20 puntos de vida. Hay una poción por combate.
+3. **Explotar**: debilita al instante al rival a cambio de la mitad de tu vida actual.
+4. **Atacar fuerte**: doble de daño, con un 40 % de probabilidad de acertar.
+5. **Protegerte**: bloquea el ataque o la explosión del rival durante ese turno.
+6. **Efecto especial**: aplica un estado según el tipo de tu Pekemen. No afecta a rivales del mismo tipo, y los Pekemens de tipo Normal no tienen efecto.
+   - **Fuego (Quemar)**: el rival pierde 15 de vida por turno y su ataque causa 10 puntos menos.
+   - **Planta (Envenenar)**: el rival pierde 25 de vida por turno.
+   - **Agua (Ahogar)**: tras 3 turnos de ahogamiento, el rival cae debilitado en el siguiente.
+7. **Cambiar pekemen**: saca a otro miembro del equipo con vida. El estado alterado del rival desaparece.
+
+### La máquina
+
+El rival también puede atacar, curarse (una vez con cada uno de sus Pekemens) y, cuando le queda 10 de vida o menos, explotar para debilitar a tu Pekemen.
+
+### Debilitamiento
+
+Si tu Pekemen cae, debes elegir otro con vida. Cuando cae el del rival, este envía al siguiente. Gana quien deje sin Pekemens al contrario.
 
 ---
 
-## Sistema de tipos y ventajas
+## Sistema de tipos
 
-Las relaciones elementales multiplican el daño recibido o infligido:
+Multiplicador del daño según el atacante (filas) y el defensor (columnas):
 
-|  | Fuego | Agua | Planta | Normal |
+| Atacante \ Defensor | Fuego | Agua | Planta | Normal |
 | :--- | :---: | :---: | :---: | :---: |
 | **Fuego** | 1.0 | 0.75 | 1.25 | 1.0 |
 | **Agua** | 1.25 | 1.0 | 0.75 | 1.0 |
@@ -58,59 +95,68 @@ Las relaciones elementales multiplican el daño recibido o infligido:
 
 ---
 
-## Lista de Pekemens (Pekedex)
+## Pekedex
 
-| Nº | Nombre | Tipo | Vida Base | Fuerza Máxima |
-| :-: | :--- | :---: | :-: | :-: |
-| 1 | Peplet | Agua | 40 | 2 |
-| 2 | Prenplet | Agua | 70 | 4 |
-| 3 | Enpeleen | Agua | 100 | 6 |
-| 4 | Terteg | Planta | 40 | 2 |
-| 5 | Tercel | Planta | 70 | 4 |
-| 6 | Terterra | Planta | 100 | 6 |
-| 7 | Chemchemp | Fuego | 40 | 2 |
-| 8 | Menferme | Fuego | 70 | 4 |
-| 9 | Enfermet | Fuego | 100 | 6 |
-| 10 | Bedef | Normal | 30 | 2 |
-| 11 | Shex | Normal | 30 | 2 |
-| 12 | Lexe | Normal | 65 | 4 |
-| 13 | Lexrrey | Normal | 85 | 6 |
-| 14 | Tepexes | Agua | 35 | 3 |
-| 15 | Mereene | Agua | 70 | 5 |
-| 16 | Slegme | Fuego | 40 | 4 |
-| 17 | Megcerge | Fuego | 75 | 5 |
-| 18 | Cecnee | Planta | 45 | 5 |
-| 19 | Cecterne | Planta | 100 | 6 |
+| Nº | Nombre | Tipo | Vida base | Fuerza máxima | EXP que da |
+| :-: | :--- | :---: | :-: | :-: | :-: |
+| 1 | Peplet | Agua | 40 | 2 | 40 |
+| 2 | Prenplet | Agua | 70 | 4 | 60 |
+| 3 | Enpeleen | Agua | 100 | 6 | 75 |
+| 4 | Terteg | Planta | 40 | 2 | 40 |
+| 5 | Tercel | Planta | 70 | 4 | 60 |
+| 6 | Terterra | Planta | 100 | 6 | 75 |
+| 7 | Chemchemp | Fuego | 40 | 2 | 40 |
+| 8 | Menferme | Fuego | 70 | 4 | 60 |
+| 9 | Enfermet | Fuego | 100 | 6 | 75 |
+| 10 | Bedef | Normal | 30 | 2 | 20 |
+| 11 | Shex | Normal | 30 | 2 | 30 |
+| 12 | Lexe | Normal | 65 | 4 | 50 |
+| 13 | Lexrrey | Normal | 85 | 6 | 60 |
+| 14 | Tepexes | Agua | 35 | 3 | 35 |
+| 15 | Mereene | Agua | 70 | 5 | 50 |
+| 16 | Slegme | Fuego | 40 | 4 | 40 |
+| 17 | Megcerge | Fuego | 75 | 5 | 65 |
+| 18 | Cecnee | Planta | 45 | 5 | 45 |
+| 19 | Cecterne | Planta | 100 | 6 | 55 |
 
 ---
 
 ## Estructura del proyecto
 
 ```text
-codigo/
-├── src/
-│   └── App.java      # Código fuente principal del juego
-├── bin/              # Archivos compilados (.class)
-├── .vscode/          # Configuración de entorno para VS Code
-└── README.md         # Documentación del proyecto
+.
+├── README.md
+├── .gitignore
+├── docs/
+│   └── memoria.pdf               # Memoria del proyecto
+└── codigo/
+    └── src/
+        ├── App.java              # Menús, combate y modo historia
+        ├── model/
+        │   ├── Pekemen.java      # Criatura: ataques, vida y experiencia
+        │   └── Equipo.java       # Equipo de hasta 6, evolución y curación
+        └── util/
+            ├── Constantes.java   # Colores ANSI y tipos
+            ├── LectorConsola.java # Lectura y validación de entradas
+            └── Listado.java      # Catálogo de Pekemens
 ```
 
 ---
 
 ## Compilación y ejecución
 
-### Compilar
-```powershell
-javac -d bin src/App.java
-```
+Requiere **JDK 17 o superior**. Desde la carpeta raíz del proyecto:
 
-### Ejecutar
 ```powershell
+cd codigo
+javac -encoding UTF-8 -d bin -sourcepath src src/App.java
 java -cp bin App
 ```
+
+El juego usa colores ANSI, así que conviene usar una terminal compatible (Windows Terminal o la terminal de VS Code).
 
 ---
 
 ## Autor
 
-- **Jorge** (Curso 2026/27)
+- **Jorge García González** (1.º DAW, curso 2026/27)
