@@ -161,7 +161,14 @@ public class App {
         mostrarInicioCombate(historia, contadorLider, jugador, rival, ventajaJugador);
 
         do {
-            String eleccion = ataqueJugador(jugador, rival, pocionJugador, estadoRival, contadorAhogar, save);
+            String casos="1234567";
+            String eleccion;
+            do{
+                eleccion = ataqueJugador(jugador, rival, pocionJugador, estadoRival, contadorAhogar, save);
+                if (eleccion == null || eleccion.isEmpty() || !casos.contains(eleccion)){
+                    System.out.println(Constantes.ROJO+"Escoge entre el 1 y el 7."+Constantes.RESET);
+                }
+            } while (eleccion == null || eleccion.isEmpty() || !casos.contains(eleccion));
             switch (eleccion) {
                 case "1":
                     jugador.atacar(rival, ventajaJugador, ram);
